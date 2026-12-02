@@ -7,6 +7,8 @@ Royce的入口可以單獨使用，也能呼叫同一個Claude Code專案裡已�
 | 研究設計 | research-design-helper | [WenyuChiou / research-hub](https://github.com/WenyuChiou/research-hub/tree/78bd02eb080f572660d667b2b61b67c4f4c07664) |
 | 段落與章節寫作 | academic-writing-skills | [WenyuChiou / academic-writing-skills](https://github.com/WenyuChiou/academic-writing-skills/tree/e8bebcef31dcb646a1115b04e1148ef4e90c3469) |
 | 論文寫作與修訂 | academic-paper | [Imbad0202 / Academic Research Skills](https://github.com/Imbad0202/academic-research-skills/tree/e463920b0d4e04d140369400c1f57b278505891c) |
+| LaTeX局部改稿 | academic-paper-writing | [Gavin Tao](https://github.com/Gavin-Tao/claude-skills/blob/713310bff97dd1901126c2866f4dfa57e95cf08e/academic-paper-writing/SKILL.md) |
+| 核對手頭資料能否支持引文 | citation-management | [K-Dense-AI](https://github.com/K-Dense-AI/claude-scientific-writer/blob/9820740d252800ecf0b8fc066ffb5bf9659f4a51/.claude/skills/citation-management/SKILL.md) |
 
 在同一個專案啟用你選的原版，確認Claude Code可見的名稱（插件可能顯示命名空間）；明確指定要用哪個，例如：
 
@@ -17,3 +19,7 @@ Royce的入口可以單獨使用，也能呼叫同一個Claude Code專案裡已�
 ## 實測邊界
 
 在NARI以Claude Code用合成案例確認三個具名原版的Skill呼叫，以及刻意不安裝時的提示與回退。測的是專案內原版Skill入口，不是整個插件的全功能驗收。ARS測試句保住中位數和「不能證明最優」，但仍把未知指標方向推成可能較好；作者須回看證據。沒有測外部工具、上游腳本、投稿、插件命名空間或跨市場相依安裝。
+
+## Gavin與K-Dense原版路徑
+
+在NARI用Claude Code及純合成測資，確認從Royce入口具名呼叫上述兩項原版。第一輪發現改稿會把「前人描述」改成「我們採用」，也會把「未報告」擴成「未評估」。加入交付前核對後重跑：Gavin保住兩個 LaTeX 標籤及原來語意；K-Dense把 DOI 未查證、原文沒提供與主張不受支持分開。沒有執行K-Dense的搜尋API、驗證程式或第三方腳本。未安裝的 scientific-writing 測試走內建回退。此處新增的是可選原版呼叫，不把第三方檔案打包進本repo。

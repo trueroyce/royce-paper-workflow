@@ -10,4 +10,6 @@ Royce Paper Workflow由Royce的提問與協作方式主導：先對齊問題，�
 | [K-Dense-AI／scientific-writing](https://github.com/K-Dense-AI/claude-scientific-writer/blob/9820740d252800ecf0b8fc066ffb5bf9659f4a51/.claude/skills/scientific-writing/SKILL.md) | 主張有可定位的證據，書目存在與主張受支持分開核對 | 核對表與可貼正文分開，不把內部編號帶進稿件；未使用其外掛或證據工具。 |
 | [Gavin Tao／academic-paper-writing](https://github.com/Gavin-Tao/claude-skills/blob/713310bff97dd1901126c2866f4dfa57e95cf08e/academic-paper-writing/SKILL.md) | 以實際數據校正措辭，LaTeX局部改稿要精簡且保留標籤 | 留下作者指定術語、引用鍵與圖表標籤；不照搬作者的全篇改稿偏好。 |
 
-另閱讀[K-Dense citation-management](https://github.com/K-Dense-AI/claude-scientific-writer/blob/main/.claude/skills/citation-management/SKILL.md)和[Clay-HHK ml-paper-writing](https://github.com/Clay-HHK/claude-skills/blob/main/ml-paper-writing/SKILL.md)作為候選，這一輪沒有執行兩者。這是重新撰寫的獨立實作，未附帶第三方Skill的原文、範例、腳本或資料；各上游之授權以原專案為準。
+另閱讀[K-Dense citation-management](https://github.com/K-Dense-AI/claude-scientific-writer/blob/main/.claude/skills/citation-management/SKILL.md)和[Clay-HHK ml-paper-writing](https://github.com/Clay-HHK/claude-skills/blob/main/ml-paper-writing/SKILL.md)作為候選，當時沒有執行兩者。這是重新撰寫的獨立實作，未附帶第三方Skill的原文、範例、腳本或資料；各上游之授權以原專案為準。
+
+K-Dense citation-management 已補做原版文字入口的具名呼叫測試；Gavin的局部改稿也完成相同驗證。相關版本與邊界見 [原版整合](UPSTREAM.md)。沒有執行引用查詢腳本。
