@@ -1,0 +1,13 @@
+# 來源與取捨
+
+Royce Paper Workflow由Royce的提問與協作方式主導：先對齊問題，給首選與理由，找會改判的反例，只問最關鍵的一題，再按作者指定的階段收斂。下列來源用來設計各階段工作，無須安裝它們才能使用本Skill。
+
+| 作者／來源（固定版本） | 採用的思路 | 本版怎麼做 |
+| --- | --- | --- |
+| [Imbad0202／Academic Research Skills](https://github.com/Imbad0202/academic-research-skills/tree/e463920b0d4e04d140369400c1f57b278505891c) | 研究、寫作、審稿分工，以及查證、質疑後修訂 | 同一入口依作者當前工作分流；不移植代理、腳本或整套流程。 |
+| [WenyuChiou／research-design-helper](https://github.com/WenyuChiou/research-hub/tree/78bd02eb080f572660d667b2b61b67c4f4c07664) | 用關鍵設計問題把想法收斂成能做的比較 | 優先找會推翻結論的變因，前期測試與正式研究分開。 |
+| [WenyuChiou／academic-writing-skills](https://github.com/WenyuChiou/academic-writing-skills/tree/e8bebcef31dcb646a1115b04e1148ef4e90c3469) | 保留作者術語與稿件主線；檢查摘要、圖表、補充資料與審稿回覆 | 讀必要上下文，但只改指定範圍；用原稿與分析紀錄核對每個修訂聲明。 |
+| [K-Dense-AI／scientific-writing](https://github.com/K-Dense-AI/claude-scientific-writer/blob/9820740d252800ecf0b8fc066ffb5bf9659f4a51/.claude/skills/scientific-writing/SKILL.md) | 主張有可定位的證據，書目存在與主張受支持分開核對 | 核對表與可貼正文分開，不把內部編號帶進稿件；未使用其外掛或證據工具。 |
+| [Gavin Tao／academic-paper-writing](https://github.com/Gavin-Tao/claude-skills/blob/713310bff97dd1901126c2866f4dfa57e95cf08e/academic-paper-writing/SKILL.md) | 以實際數據校正措辭，LaTeX局部改稿要精簡且保留標籤 | 留下作者指定術語、引用鍵與圖表標籤；不照搬作者的全篇改稿偏好。 |
+
+另閱讀[K-Dense citation-management](https://github.com/K-Dense-AI/claude-scientific-writer/blob/main/.claude/skills/citation-management/SKILL.md)和[Clay-HHK ml-paper-writing](https://github.com/Clay-HHK/claude-skills/blob/main/ml-paper-writing/SKILL.md)作為候選，這一輪沒有執行兩者。這是重新撰寫的獨立實作，未附帶第三方Skill的原文、範例、腳本或資料；各上游之授權以原專案為準。

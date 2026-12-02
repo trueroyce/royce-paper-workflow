@@ -23,3 +23,7 @@
 [合成驗收題](evals/cases.md)與[實測紀錄](evals/notes.md)可供重跑和比較。驗收題，不需要研究資料或外部工具。Claude Code安裝方式參考[官方Skill文件](https://code.claude.com/docs/en/skills)。
 
 靈感來源：[Academic Research Skills](https://github.com/Imbad0202/academic-research-skills)、[WenyuChiou AI Research Skills](https://github.com/WenyuChiou/ai-research-skills)。本repo以獨立文字實作，不綁定外部套件、不收錄對方的檔案、提示詞或腳本。來源專案的授權各自適用。
+
+## 新版：段落、引文與修稿包
+
+[來源與取捨](SOURCES.md)逐一記錄採用的做法及版本。[擴大實測](evals/writing-comparison.md)包含等條件比較、改版前後結果與仍需人工核對的部分。
