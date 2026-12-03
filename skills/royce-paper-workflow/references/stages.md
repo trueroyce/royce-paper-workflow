@@ -17,7 +17,9 @@
 
 每一階段都可以先討論。確認一個產物與作者實際決策後才記錄。用一份 Markdown 作索引時，重要依據應寫在索引內，或附路徑與內容雜湊；工具只保留所交付的單一檔案快照，不會自動鎖定檔案中的連結。若需保留多檔，以有明細與雜湊的交接清單對照各檔。禁止把工具的格式驗證稱為科學審查。現有文獻台帳或草稿可以從對應階段採用，但引文與實驗佐證的檢查仍要做。確認查證、複審、終檢結果後才傳入 pass 或 revise。
 
-以 PowerShell、從論文專案目錄操作：
+檢查點腳本位於**實際載入的Skill目錄**下的 `scripts/checkpoint.mjs`，工作資料夾則以論文專案為基準。下例從論文專案根目錄執行；使用Codex時將 `$cp` 改成 `.agents/skills/royce-paper-workflow/scripts/checkpoint.mjs`。若Skill裝在使用者目錄或由Plugin載入，依實際路徑設定，不自行搬動Skill或進度檔。
+
+以 PowerShell、從論文專案目錄操作（Claude Code專案安裝範例）：
 
     $cp = '.claude/skills/royce-paper-workflow/scripts/checkpoint.mjs'
     New-Item -ItemType Directory -Path '.royce-run' -Force
