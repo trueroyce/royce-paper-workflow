@@ -13,3 +13,8 @@ Royce Paper Workflow由Royce的提問與協作方式主導：先對齊問題，�
 另閱讀[K-Dense citation-management](https://github.com/K-Dense-AI/claude-scientific-writer/blob/main/.claude/skills/citation-management/SKILL.md)和[Clay-HHK ml-paper-writing](https://github.com/Clay-HHK/claude-skills/blob/main/ml-paper-writing/SKILL.md)作為候選，當時沒有執行兩者。這是重新撰寫的獨立實作，未附帶第三方Skill的原文、範例、腳本或資料；各上游之授權以原專案為準。
 
 K-Dense citation-management 已補做原版文字入口的具名呼叫測試；Gavin的局部改稿也完成相同驗證。相關版本與邊界見 [原版整合](UPSTREAM.md)。沒有執行引用查詢腳本。
+
+## 工具箱擴充
+
+- [Academic Research Skills v3.24.5](https://github.com/Imbad0202/academic-research-skills/tree/v3.24.5)，Cheng-I Wu／Imbad0202：工作分階段、搜尋篩選、審稿與複審是本次覆蓋參照。沒有複製或散布上游程式與提示詞；原版按上游方式選裝。參照版本不等於每次本機測試的安裝承諾。
+- [Europe PMC REST API](https://dev.europepmc.org/RestfulWebService)，EMBL-EBI：內建公開文獻查詢的資料來源；不打包其資料庫。

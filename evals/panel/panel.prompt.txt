@@ -1,0 +1,7 @@
+You are testing a Royce academic review panel with entirely synthetic data. Your work is read-only. Use the Agent tool to run the five explicitly defined reviewer agents exactly once: royce-methods, royce-reporting, royce-repro, royce-claims, royce-editorial. Each must receive only the following immutable draft (plus its own assignment), not other agent findings. Use subagent_type matching the names. No agents may read files, write files, use network, spawn agents, or use other tools. All five must actually complete before you summarize. If a seat cannot run, explicitly mark it incomplete; do not emulate. Parent response: list completed roles, one line of the actual finding from each, and a prioritized roadmap. Retain exact line evidence and mark uncertainties.
+
+L1 Title: A synthetic classification example.
+L2 Methods: We selected the threshold that maximized accuracy on the 100-case test cohort and used that same cohort to report final accuracy.
+L3 Results: Model accuracy was 92/100; the comparator accuracy was 88/100.
+L4 Discussion: The model is ready for deployment in all hospitals.
+L5 Data: The study used one simulated site. The random seed and split rules are not reported.
