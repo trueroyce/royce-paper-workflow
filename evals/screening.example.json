@@ -1,0 +1,54 @@
+{
+  "protocol": "typing-v1",
+  "approvedBy": "Synthetic fixture approval",
+  "reviewers": [
+    "r1",
+    "r2"
+  ],
+  "adjudicator": "r3",
+  "exclusionCodes": [
+    "not-adult",
+    "no-accuracy"
+  ],
+  "records": [
+    {
+      "id": "S1",
+      "source": "Synthetic report A",
+      "titleAbstract": {
+        "votes": {
+          "r1": {
+            "by": "r1",
+            "decision": "include",
+            "evidence": "Adults; accuracy measured."
+          },
+          "r2": {
+            "by": "r2",
+            "decision": "include",
+            "evidence": "Adult sample; error rate reported."
+          }
+        }
+      },
+      "fullText": {
+        "votes": {
+          "r1": {
+            "by": "r1",
+            "decision": "exclude",
+            "code": "no-accuracy",
+            "evidence": "Full text only reports typing speed."
+          },
+          "r2": {
+            "by": "r2",
+            "decision": "uncertain",
+            "evidence": "Accuracy is named, but no outcome is shown."
+          }
+        },
+        "adjudication": {
+          "by": "r3",
+          "decision": "exclude",
+          "code": "no-accuracy",
+          "evidence": "Full text outcome table lists speed only."
+        }
+      }
+    }
+  ]
+}

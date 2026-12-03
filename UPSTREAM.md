@@ -23,3 +23,7 @@ Royce的入口可以單獨使用，也能呼叫同一個Claude Code專案裡已�
 ## Gavin與K-Dense原版路徑
 
 在NARI用Claude Code及純合成測資，確認從Royce入口具名呼叫上述兩項原版。第一輪發現改稿會把「前人描述」改成「我們採用」，也會把「未報告」擴成「未評估」。加入交付前核對後重跑：Gavin保住兩個 LaTeX 標籤及原來語意；K-Dense把 DOI 未查證、原文沒提供與主張不受支持分開。沒有執行K-Dense的搜尋API、驗證程式或第三方腳本。未安裝的 scientific-writing 測試走內建回退。此處新增的是可選原版呼叫，不把第三方檔案打包進本repo。
+
+### 擴充候選：文獻與審稿
+
+ARS 的 `deep-research`、`sr-screener` 與 `academic-paper-reviewer` 是額外模組，請依作者的[安裝指南](https://github.com/Imbad0202/academic-research-skills/blob/v3.24.5/docs/SETUP.md)安裝，再核對 Claude Code 顯示的名稱。工作流只呼叫已可用的原版，不打包其檔案。工作階段保存是 Royce 的本機工具，並非匯入或執行 ARS 的內部狀態。適用範圍、實測結果與尚未驗證的情況須分開記錄。
