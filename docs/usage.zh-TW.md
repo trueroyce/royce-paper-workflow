@@ -2,6 +2,8 @@
 
 這份教學有兩條路。只想討論、寫一段或審幾個主張，從「第一次使用」開始，不需建立工作紀錄。想隔天繼續、保留作者決定或核對交稿版本，再用「做一個檢查點」。
 
+本頁以Claude Code示範；Codex及ChatGPT請看[跨平台安裝與用法](portability.zh-TW.md)。
+
 ## 1. 把Skill放進你的論文專案
 
 1. 先裝好並登入[Claude Code](https://code.claude.com/docs/en/quickstart)。要跑本機檢查點、篩選或比對工具，再準備Node.js 18以上。若要用下方指令下載，電腦也需要Git。
