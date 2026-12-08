@@ -141,3 +141,5 @@ Set-Location -LiteralPath $demo
 想先討論，就改成「先問我一個最會影響設計的問題」。單用此指令不改檔；要跨對話續跑，再用主流程記錄已確認方向和未決事項。
 
 第一次使用不是指第一次安裝軟體：若你**第一次寫論文**，先走[從空白到交稿](first-paper.zh-TW.md)。
+
+已重跑實驗或收到新版報表時，可用[結果換版核對](../skills/paper-evidence/references/result-change.md)標記摘要、表格及圖說哪些還需要重查。它只核對登記過的位置，不改稿。

@@ -1,0 +1,14 @@
+{
+  "run": "author-confirmed-current",
+  "results": [
+    {
+      "id": "auc",
+      "metric": "AUROC",
+      "cohort": "internal-holdout",
+      "comparison": "method B",
+      "unit": "fraction",
+      "protocol": "frozen-roster-v1/metric-v1",
+      "value": 0.73
+    }
+  ]
+}
