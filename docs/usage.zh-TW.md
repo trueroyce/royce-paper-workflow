@@ -4,7 +4,7 @@
 
 本頁以Claude Code示範；Codex及ChatGPT請看[跨平台安裝與用法](portability.zh-TW.md)。
 
-## 1. 把Skill放進你的論文專案
+## 1. 安裝主流程到論文專案
 
 1. 先裝好並登入[Claude Code](https://code.claude.com/docs/en/quickstart)。要跑本機檢查點、篩選或比對工具，再準備Node.js 18以上。若要用下方指令下載，電腦也需要Git。
 2. 將本repo的 `skills/royce-paper-workflow` 整個資料夾複製到論文專案的 `.claude/skills/` 下。確認路徑是 `.claude/skills/royce-paper-workflow/SKILL.md`，旁邊應有 `references` 和 `scripts`。不要只複製一個檔，也不必裝另外兩套Skill。
@@ -90,7 +90,32 @@ node $cp resume .royce-run/guide-demo
 
 ## 獨立指令：從發想到交稿
 
-沿用上面的安裝方式，但複製想啟用的各個Skill資料夾。Claude Code用斜線；Codex用美元符號加同名指令。三個入口互不依賴。
+從包含新入口的版本開始：PR尚未合併時，先切到 PR #3 的分支，例如 `gh pr checkout 3`；合併後才可直接用更新後的 `main`。上方的第一次使用範例只安裝主流程，不會安裝這三個入口。
+
+在**Skill原始碼根目錄**開PowerShell，以下範例建立新專案並安裝四個入口。只需要部分功能時，從 `$names` 移除不要的項目；只用單一客戶端時，從 `$targets` 移除另一項。遇到同名專案會停止，不覆蓋。
+
+```powershell
+$source = (Resolve-Path -LiteralPath './skills').Path
+$demo = Join-Path (Get-Location) '../royce-skill-demo'
+$names = @('royce-paper-workflow', 'paper-ideas', 'paper-grill', 'camera-ready-check')
+$targets = @('.claude/skills', '.agents/skills')
+if (Test-Path -LiteralPath $demo) { throw '測試專案已存在，請換名稱。' }
+foreach ($name in $names) {
+  if (!(Test-Path -LiteralPath (Join-Path $source "$name/SKILL.md") -PathType Leaf)) {
+    throw "目前版本缺少$($name)，先確認是否已切到正確分支。"
+  }
+}
+foreach ($target in $targets) {
+  $dir = New-Item -ItemType Directory -Path (Join-Path $demo $target) -Force -ErrorAction Stop
+  foreach ($name in $names) {
+    Copy-Item -Recurse -LiteralPath (Join-Path $source $name) -Destination $dir.FullName -ErrorAction Stop
+    Get-Item -LiteralPath (Join-Path $dir.FullName "$name/SKILL.md") -ErrorAction Stop | Select-Object -ExpandProperty FullName
+  }
+}
+Set-Location -LiteralPath $demo
+```
+
+在新專案目錄開啟或重開客戶端。Claude Code用斜線；Codex用美元符號加同名指令。三個新入口互不依賴。
 
 - `/paper-ideas 只讀 inventory.md，不查既有題目。給我三個不同的研究問題、各自最小可行比較，以及什麼結果會讓你改選。` 可以在沒有下游結果時使用。
 - `/paper-grill 讀 draft.pdf，當核醫審查人，用英文一次問一題。` 回答後等下一題，說 `debrief` 結束並取得講評。預設不改檔或存逐字稿。
