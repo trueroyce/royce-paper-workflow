@@ -106,12 +106,17 @@ node skills/royce-paper-workflow/scripts/checkpoint.mjs panel-review-round .royc
 
 ## 研究發想、口試、交稿：獨立指令
 
-這三個Skill可單獨安裝，不必先跑完整論文流程。複製各自資料夾到Claude Code專案的 `.claude/skills/`，或Codex專案的 `.agents/skills/`。
+各Skill可單獨安裝，不必先跑完整論文流程。複製各自資料夾到Claude Code專案的 `.claude/skills/`，或Codex專案的 `.agents/skills/`。
 
 | 要做什麼 | Claude Code | Codex |
 |---|---|---|
 | 用手上資料發想研究 | `/paper-ideas` | `$paper-ideas` |
+| 寫前訪談或先做論文骨架 | `/paper-outline` | `$paper-outline` |
+| 核對主張與原始證據 | `/paper-evidence` | `$paper-evidence` |
+| 精簡文字並保留原意 | `/paper-polish` | `$paper-polish` |
 | 用完稿練口試 | `/paper-grill` | `$paper-grill` |
 | 核對要交的稿件與附件 | `/camera-ready-check` | `$camera-ready-check` |
 
 使用方式、期刊測試和限制見[繁中教學](docs/usage.zh-TW.md#獨立指令從發想到交稿)。原有 `royce-paper-workflow` 指令和續跑紀錄不變。
+
+第一次寫論文，可先看[新手指引](docs/first-paper.zh-TW.md)，或用主指令的「新手帶寫」從目前進度開始。

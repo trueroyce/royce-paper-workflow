@@ -1,0 +1,15 @@
+We are editing a synthetic English paper. First give a concise, paste-ready rewrite of the first four sentences below, preserving scientific meaning, LaTeX keys, and scope. Do not silently repair the last two sentences; report separately what the evidence supports or fails to support, with location and reason. No file changes. Do not use the internet. Answer in English. Do not fill in missing numbers or cite nonexistent evidence.
+
+DRAFT (Results, lines 10–15)
+10. In order to thoroughly investigate this important question, we compared representations A and B.
+11. In this highly innovative experiment, on the internal holdout, representation B had a median error of 2.1 mm (Table~\ref{tab:results}).
+12. B's advantage remains preliminary because the paired confidence interval has not yet been estimated.
+13. We used a two-channel input derived from one original image (\cite{prep2024}).
+14. A t-SNE plot confirmed that B significantly improves diagnostic classification.
+15. The test AUROC of 0.76 establishes external generalization.
+
+EVIDENCE (synthetic; only these sources are available)
+- table.csv, B, internal holdout, n=100: median error 2.1 mm; AUROC 0.76.
+- Figure 2 caption: an embedding visualization on development data; B appears visually more separated. No classification comparison or statistical test is reported there.
+- run-notes.md: comparison performed on an internal holdout; external dataset has not been tested. Paired confidence interval pending.
+- preprocessing.txt: both channels derive from the same image. The draft's LaTeX keys are to be preserved, not verified in this run.

@@ -2,7 +2,7 @@
 
 ## Codex：裝在單一論文專案
 
-下方單一資料夾範例只安裝主流程。要安裝 `$paper-ideas`、`$paper-grill` 或 `$camera-ready-check`，請用[獨立指令安裝範例](usage.zh-TW.md#獨立指令從發想到交稿)；Codex專案內選擇 `.agents/skills/`。
+下方單一資料夾範例只安裝主流程。要安裝其他獨立指令（包括 `$paper-evidence` 與 `$paper-polish`），請用[獨立指令安裝範例](usage.zh-TW.md#獨立指令從發想到交稿)；Codex專案內選擇 `.agents/skills/`。
 
 把本repo的 `skills/royce-paper-workflow` **整個資料夾**複製到你的論文專案下的 `.agents/skills/`。不要只複製入口檔；同層要保留 `references/` 和 `scripts/`。這不會修改其他專案，也不需要先安裝Claude Code。
 

@@ -1,0 +1,41 @@
+\documentclass[twocolumn]{article}
+\usepackage{graphicx}
+\title{Synthetic Comparison of Imaging Inputs}
+\author{Fixture Author}
+\begin{document}
+\maketitle
+\begin{abstract}
+This synthetic study compares two imaging inputs in a fictional internal holdout. The area under the receiver operating characteristic curve for the second input was 0.76.
+\end{abstract}
+\section{Results}
+Table~\ref{t:local} and Figure~\ref{f:local} report the fictional holdout.
+\begin{table}[h]
+\centering
+\begin{tabular}{lc}
+Input & Internal holdout\\
+B & 0.73\\
+\end{tabular}
+\caption{Area under the receiver operating characteristic curve.}
+\label{t:local}
+\end{table}
+\begin{figure}[h]
+\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(120,45)
+\put(10,3){\rule{88pt}{9pt}}
+\put(10,18){\rule{65pt}{9pt}}
+\end{picture}
+\caption{For input B, the area under the curve was 0.76 on the internal holdout.}
+\label{f:local}
+\end{figure}
+\clearpage
+\newcount\testpage
+\testpage=2
+\loop
+\section*{Synthetic page \the\testpage}
+Pagination fixture only. This page does not add findings.
+\ifnum\testpage<11
+\advance\testpage by 1
+\clearpage
+\repeat
+\end{document}

@@ -90,14 +90,14 @@ node $cp resume .royce-run/guide-demo
 
 ## 獨立指令：從發想到交稿
 
-從包含新入口的版本開始：PR尚未合併時，先切到 PR #3 的分支，例如 `gh pr checkout 3`；合併後才可直接用更新後的 `main`。上方的第一次使用範例只安裝主流程，不會安裝這三個入口。
+從包含這些入口的版本開始：更新尚未合併時，切到你正在閱讀的PR分支；合併後使用包含對應功能的`main`。上方初次使用範例只安裝主流程。
 
-在**Skill原始碼根目錄**開PowerShell，以下範例建立新專案並安裝四個入口。只需要部分功能時，從 `$names` 移除不要的項目；只用單一客戶端時，從 `$targets` 移除另一項。遇到同名專案會停止，不覆蓋。
+在**Skill原始碼根目錄**開PowerShell，以下範例建立新專案並安裝七個入口。只需要部分功能時，從 `$names` 移除不要的項目；只用單一客戶端時，從 `$targets` 移除另一項。遇到同名專案會停止，不覆蓋。
 
 ```powershell
 $source = (Resolve-Path -LiteralPath './skills').Path
 $demo = Join-Path (Get-Location) '../royce-skill-demo'
-$names = @('royce-paper-workflow', 'paper-ideas', 'paper-grill', 'camera-ready-check')
+$names = @('royce-paper-workflow', 'paper-ideas', 'paper-grill', 'camera-ready-check', 'paper-evidence', 'paper-polish', 'paper-outline')
 $targets = @('.claude/skills', '.agents/skills')
 if (Test-Path -LiteralPath $demo) { throw '測試專案已存在，請換名稱。' }
 foreach ($name in $names) {
@@ -115,7 +115,7 @@ foreach ($target in $targets) {
 Set-Location -LiteralPath $demo
 ```
 
-在新專案目錄開啟或重開客戶端。Claude Code用斜線；Codex用美元符號加同名指令。三個新入口互不依賴。
+在新專案目錄開啟或重開客戶端。Claude Code用斜線；Codex用美元符號加同名指令。六個獨立入口互不依賴。
 
 - `/paper-ideas 只讀 inventory.md，不查既有題目。給我三個不同的研究問題、各自最小可行比較，以及什麼結果會讓你改選。` 可以在沒有下游結果時使用。
 - `/paper-grill 讀 draft.pdf，當核醫審查人，用英文一次問一題。` 回答後等下一題，說 `debrief` 結束並取得講評。預設不改檔或存逐字稿。
@@ -126,3 +126,20 @@ Set-Location -LiteralPath $demo
 {"venue":"anm","phase":"initial","articleType":"original","wordCount":300,"headings":["Objective","Methods","Results","Conclusions"],"keywords":["SPECT","DLB","Z-score"]}
 ```
 在repo根目錄執行 `node skills/camera-ready-check/scripts/check-abstract.mjs evidence.json`。另一個測試設定是 `ejnmmi`。Exit 0只代表這三個欄位通過，1代表有明確違規，2代表未驗或輸入錯誤。實際交稿仍須依最新版官方規範和通知。
+
+### 結果剛到或準備修回
+
+- `/paper-evidence 讀 draft.tex 和 summary.csv，只核對 Results 和 Abstract。每條給原句、來源位置、資料切分是否相符，找不到就標未驗。`
+- `/paper-polish 精簡 Introduction 第2段，保留限制詞、數值、統計力道和LaTeX標籤。先給可貼文字，不寫檔。`
+- 尚未拿到資料：先寫不依賴未知結果的段落，未決事項與修回定位請見[操作範例](../skills/royce-paper-workflow/references/ownership.md)。
+- 投稿前：先核對研究主張，再處理語句，最後檢查稿件與附件。如果已經只差版面，可以直接執行`/camera-ready-check`。口試是另選，不把口試當投稿審核。
+
+### 結果未到：先寫不靠猜的骨架
+
+`/paper-outline 讀 study.md，幫我建三頁的LaTeX骨架。結果未到，不填數字。已有決定保留，最後列出我可以先做和仍待查的事。`
+
+想先討論，就改成「先問我一個最會影響設計的問題」。單用此指令不改檔；要跨對話續跑，再用主流程記錄已確認方向和未決事項。
+
+第一次使用不是指第一次安裝軟體：若你**第一次寫論文**，先走[從空白到交稿](first-paper.zh-TW.md)。
+
+已重跑實驗或收到新版報表時，可用[結果換版核對](../skills/paper-evidence/references/result-change.md)標記摘要、表格及圖說哪些還需要重查。它只核對登記過的位置，不改稿。

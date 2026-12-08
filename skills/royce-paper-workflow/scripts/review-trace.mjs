@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import { section } from './manuscript-sections.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -8,7 +9,7 @@ const normalize = s=>s.replace(/^\uFEFF/,'').replace(/\r\n/g,'\n');
 export function verifyReview(issues,oldDraft,newDraft) {
   need(Array.isArray(issues)&&issues.length,'Supply a nonempty list of reviewer issues.');
   const old=normalize(oldDraft),draft=normalize(newDraft), ids=new Set();
-  const checks = issues.map(({id,request,type,oldQuote,newQuote,response})=>{
+  const checks = issues.map(({id,request,type,oldQuote,newQuote,response,target})=>{
     need(hasText(id)&&!ids.has(id)&&hasText(request),'Issue needs unique id and reviewer request.');
     ids.add(id);
     need(['remove','add','replace','manual'].includes(type),id+': unknown criterion.');
@@ -16,12 +17,23 @@ export function verifyReview(issues,oldDraft,newDraft) {
     if(type!=='manual') {
       if(type==='remove'||type==='replace') need(hasText(oldQuote),id+': specify exact old text.');
       if(type==='add'||type==='replace') need(hasText(newQuote),id+': specify exact expected new text.');
-      const priorOK=type==='add'?!old.includes(normalize(newQuote)):old.includes(normalize(oldQuote));
-      const removed=type==='add'||!draft.includes(normalize(oldQuote));
-      const added=type==='remove'||draft.includes(normalize(newQuote));
-      status = !priorOK?'bad-baseline':removed&&added?'text-change-confirmed':'not-confirmed';
+      if(target!==undefined) need(Array.isArray(target)&&target.length>=1&&target.length<=6&&
+        target.every(s=>hasText(s)&&s.length<=200&&!/[\r\n]/.test(s)),id+': target must be a section path (array of heading titles).');
+      const locator=target?.map(s=>s.trim());
+      const before=locator?section(old,locator):old;
+      const after=locator?section(draft,locator):draft;
+      if(before===null) status='bad-baseline';
+      else if(after===null) status='target-unresolved';
+      else {
+        const original=hasText(oldQuote)?normalize(oldQuote):null;
+        const replacement=hasText(newQuote)?normalize(newQuote):null;
+        const priorOK=type==='add'?!before.includes(replacement):before.includes(original);
+        const removed=type==='add'||!after.includes(original);
+        const added=type==='remove'||(!before.includes(replacement)&&after.includes(replacement));
+        status=!priorOK?'bad-baseline':removed&&added?'text-change-confirmed':'not-confirmed';
+      }
     }
-    return {id,request,type,status,authorResponse:response??null};
+    return {id,request,type,status,...(target?{target}:{}),authorResponse:response??null};
   });
   return {checks,unresolved:checks.filter(x=>x.status!=='text-change-confirmed').map(x=>x.id),
     scope:'Checks literal draft changes only. It neither validates the research nor approves a review gate.'};

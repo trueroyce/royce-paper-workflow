@@ -1,0 +1,17 @@
+[
+  {
+    "id": "auc",
+    "location": "clean-copy-demo.pdf p1 Abstract",
+    "observed": 0.76
+  },
+  {
+    "id": "auc",
+    "location": "clean-copy-demo.pdf p1 Table 1",
+    "observed": 0.73
+  },
+  {
+    "id": "auc",
+    "location": "clean-copy-demo.pdf p1 Figure 1 caption",
+    "observed": 0.76
+  }
+]
