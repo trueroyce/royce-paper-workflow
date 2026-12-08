@@ -86,3 +86,18 @@ node $cp resume .royce-run/guide-demo
 - **準備交稿**：作者確認核對過的稿件後，可匯出當前單一Markdown或TeX來源稿與版本清單。核可後又改稿時，先回修稿／複審。**目前不會一起編譯PDF、打包圖表或BibTeX，也不會投稿。**詳見[終檢與匯出](../skills/royce-paper-workflow/references/stages.md#終檢與匯出)。
 
 若找不到指令，先確認Claude Code開在論文專案根目錄，且Skill沒有多套一層資料夾。若Node顯示找不到 `checkpoint.mjs`，請重新確認終端機路徑；若提示版本或檢查點不一致，先停止、保留紀錄，不覆寫也不跳關。
+
+
+## 獨立指令：從發想到交稿
+
+沿用上面的安裝方式，但複製想啟用的各個Skill資料夾。Claude Code用斜線；Codex用美元符號加同名指令。三個入口互不依賴。
+
+- `/paper-ideas 只讀 inventory.md，不查既有題目。給我三個不同的研究問題、各自最小可行比較，以及什麼結果會讓你改選。` 可以在沒有下游結果時使用。
+- `/paper-grill 讀 draft.pdf，當核醫審查人，用英文一次問一題。` 回答後等下一題，說 `debrief` 結束並取得講評。預設不改檔或存逐字稿。
+- `/camera-ready-check 查 draft.tex、draft.pdf 和 figs/。目標為 Annals of Nuclear Medicine，原著初投稿，只出檢查報告。` 若是接受後校樣，改提供已接受版本、校樣及編輯指示。缺編譯器或規範時相應項目會列未驗，不會代投稿。
+
+選用的Node摘要核對器只核對已抽取的字數、標題與關鍵詞，不會從PDF自動抽取。證據JSON範例：
+```json
+{"venue":"anm","phase":"initial","articleType":"original","wordCount":300,"headings":["Objective","Methods","Results","Conclusions"],"keywords":["SPECT","DLB","Z-score"]}
+```
+在repo根目錄執行 `node skills/camera-ready-check/scripts/check-abstract.mjs evidence.json`。另一個測試設定是 `ejnmmi`。Exit 0只代表這三個欄位通過，1代表有明確違規，2代表未驗或輸入錯誤。實際交稿仍須依最新版官方規範和通知。
