@@ -6,3 +6,6 @@
 - Claude Code proof scenario: differentiated a lost superscript, an AUROC discrepancy against the accepted text, and a proposed new analysis requiring editorial handling. With no actual source or PDF, it reported the remaining checks as unverified instead of giving the submission a pass.
 
 All material is synthetic. No submission portal, live manuscript, data files, or personal identifiers were used.
+
+- Codex CLI venue switch: the same synthetic 300-word, three-keyword abstract passed the three ANM checks; EJNMMI failed the length, headings and keyword checks. Without the manuscript or PDF, neither was cleared for submission.
+- NARI Tectonic and Poppler: all three synthetic TeX cases returned exit 0. The rendered current PDF said internal AD/DLB and 0.76; the wrong PDF said external validation and 0.86. The third PDF rendered question marks and its log separately recorded both an undefined reference and an undefined citation. The outputs were inspected visually; no real manuscript was compiled.
