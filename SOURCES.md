@@ -28,3 +28,9 @@ K-Dense citation-management 已補做原版文字入口的具名呼叫測試；G
 - [Annals of Nuclear Medicine](https://link.springer.com/journal/12149/submission-guidelines)與[EJNMMI](https://link.springer.com/journal/259/submission-guidelines)：2026-12-08查閱，用於兩個原著初投稿測試設定及校樣分流。並非完整或永久期刊規範。
 
 新增入口、腳本、測試與教學使用本專案原創內容，未複製或打包上述Skill。
+
+## 精簡語句、作者理解與交稿
+
+- 使用者提供的課程簡報 *Tool-Assisted Paper Writing, and Owning the Result*（第1、2份）：參考精簡、作者責任、未決事項及可防衛性檢查。公開實作與合成範例為本專案撰寫，未散布原投影片或講稿。
+- William Strunk Jr. 與 E. B. White，*The Elements of Style*：透過上述課程參考精簡和具體表述原則；沒有逐字採錄。
+- [Matt Pocock / skills](https://github.com/mattpocock/skills)：課程於寫前訪談提到 grill-me；此版把一問一答用於作者決策及口試，不引入原版指令或程式。

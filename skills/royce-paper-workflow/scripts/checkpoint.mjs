@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import { readOpenItems, recordOpenItem } from './open-items.mjs';
 import path from 'node:path';
 import { verifyReview } from './review-trace.mjs';
 import { verifyPanel, roles } from './verify-panel.mjs';
@@ -15,6 +16,8 @@ const usage = [
   'start <new-run-dir> <question>',
   'adopt <new-run-dir> <research|screen|write> <existing-artifact.md> <author-decision>',
   'status <run-dir> | resume <run-dir>',
+  'open-item <run-dir> <id> <question> <resolving-evidence-needed> <author-decision>',
+  'resolve-item <run-dir> <id> <resolution> <evidence-reference> <author-decision>',
   'record <run-dir> <current-stage> <artifact.md|csv|json|tex> <author-decision> [pass|revise]',
   'review-round <run-dir> <criteria.json> <author-decision>',
   'panel-review-round <run-dir> <Claude transcript.jsonl> <author-selected.json> <author-decision>',
@@ -109,7 +112,7 @@ function reviewRound(source,decision,panelSource=null) {
   const orig=readSnapshot(baseline);
   const raw=jsonInput(source);
   if(!Array.isArray(raw)||raw.length<1||raw.length>100||raw.some(x=>!x||typeof x!=='object')) fail('Provide 1-100 criteria.');
-  const criteria=raw.map(({id,request,type,oldQuote,newQuote})=>({id,request,type,oldQuote,newQuote}));
+  const criteria=raw.map(({id,request,type,oldQuote,newQuote,target})=>({id,request,type,oldQuote,newQuote,target}));
   if(criteria.some(c=>[c.id,c.request,c.oldQuote,c.newQuote].some(x=>typeof x==='string'&&x.length>3000))) fail('Review criterion field too long.');
   const preflight=verifyReview(criteria,orig,orig);
   if(preflight.checks.some(c=>c.status==='bad-baseline')) fail('A criterion conflicts with the original manuscript.');
@@ -210,7 +213,8 @@ function exportDraft(dest,decision,working) {
 function report() {
   const {project,next,history}=readState();
   const last=history.at(-1);
-  console.log(JSON.stringify({question:project.question,next,
+  const openItems=readOpenItems(root);
+  console.log(JSON.stringify({question:project.question,next,...(openItems.length?{openItems}:{}),
     latest:last?{stage:last.stage,artifact:path.join('artifacts',last.artifact),sha256:last.sha256,decision:last.decision,...(last.approvedDraft?{approvedDraft:last.approvedDraft}:{})}:null,
     checkpoints:history.map(({stage,artifact,outcome,imported})=>({stage,artifact:path.join('artifacts',artifact),outcome,imported}))
   },null,2));
@@ -234,6 +238,11 @@ try {
     case 'approve-draft': if(!a||!b||c||d) fail(usage); approve(a,b); break;
     case 'reopen': if(!a||!b||c||d) fail(usage); record('reopen',artifactBytes(a),b); break;
     case 'export': if(!a||!b||d) fail(usage); exportDraft(a,b,c); break;
+    case 'open-item': case 'resolve-item': {
+      readState();
+      recordOpenItem(root,a,{values:[b,c,d],resolve:verb==='resolve-item'});
+      break;
+    }
     case 'status': case 'resume': if(a) fail(usage); break;
     default: fail(usage);
   }
