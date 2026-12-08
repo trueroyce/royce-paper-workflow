@@ -102,3 +102,16 @@ node skills/royce-paper-workflow/scripts/checkpoint.mjs panel-review-round .royc
 ```
 
 下一步在同一個run登記Markdown或TeX新稿，執行 `rereview-round`，不改用一般的 `record rereview ... pass`。五席是否實際回報、原稿與所引用行號是否對上會核對，這不證明審稿意見正確，也不是身分驗證。
+
+
+## 研究發想、口試、交稿：獨立指令
+
+這三個Skill可單獨安裝，不必先跑完整論文流程。複製各自資料夾到Claude Code專案的 `.claude/skills/`，或Codex專案的 `.agents/skills/`。
+
+| 要做什麼 | Claude Code | Codex |
+|---|---|---|
+| 用手上資料發想研究 | `/paper-ideas` | `$paper-ideas` |
+| 用完稿練口試 | `/paper-grill` | `$paper-grill` |
+| 核對要交的稿件與附件 | `/camera-ready-check` | `$camera-ready-check` |
+
+使用方式、期刊測試和限制見[繁中教學](docs/usage.zh-TW.md#獨立指令從發想到交稿)。原有 `royce-paper-workflow` 指令和續跑紀錄不變。

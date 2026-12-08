@@ -18,3 +18,13 @@ K-Dense citation-management 已補做原版文字入口的具名呼叫測試；G
 
 - [Academic Research Skills v3.24.5](https://github.com/Imbad0202/academic-research-skills/tree/v3.24.5)，Cheng-I Wu／Imbad0202：工作分階段、搜尋篩選、審稿與複審是本次覆蓋參照。沒有複製或散布上游程式與提示詞；原版按上游方式選裝。參照版本不等於每次本機測試的安裝承諾。
 - [Europe PMC REST API](https://dev.europepmc.org/RestfulWebService)，EMBL-EBI：內建公開文獻查詢的資料來源；不打包其資料庫。
+
+
+## 研究發想、口試與交稿檢查
+
+- [sheilaschoepp/mock-defence](https://github.com/sheilaschoepp/mock-defence)：參考逐題追問與結束講評；本版預設即開始、不寫逐字稿。
+- [UCL-ERL LaTeX Submission Checker](https://github.com/UCL-ERL/skills/blob/main/skills/writing/latex-submission-checker/SKILL.md)：參考區分實際編譯與交稿檢查；本版另分提交PDF對版與未驗的證據。
+- [aalquwayfili/camera-ready-skills](https://github.com/aalquwayfili/camera-ready-skills)：參考從稿內一致性、圖表到投稿要求的分工。
+- [Annals of Nuclear Medicine](https://link.springer.com/journal/12149/submission-guidelines)與[EJNMMI](https://link.springer.com/journal/259/submission-guidelines)：2026-12-08查閱，用於兩個原著初投稿測試設定及校樣分流。並非完整或永久期刊規範。
+
+新增入口、腳本、測試與教學使用本專案原創內容，未複製或打包上述Skill。
