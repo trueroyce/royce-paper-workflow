@@ -34,3 +34,9 @@ K-Dense citation-management 已補做原版文字入口的具名呼叫測試；G
 - 使用者提供的課程簡報 *Tool-Assisted Paper Writing, and Owning the Result*（第1、2份）：參考精簡、作者責任、未決事項及可防衛性檢查。公開實作與合成範例為本專案撰寫，未散布原投影片或講稿。
 - William Strunk Jr. 與 E. B. White，*The Elements of Style*：透過上述課程參考精簡和具體表述原則；沒有逐字採錄。
 - [Matt Pocock / skills](https://github.com/mattpocock/skills)：課程於寫前訪談提到 grill-me；此版把一問一答用於作者決策及口試，不引入原版指令或程式。
+
+## 素材驅動的研究發想
+
+- [K-Dense-AI / scientific-brainstorming](https://github.com/K-Dense-AI/scientific-agent-skills/blob/main/skills/scientific-brainstorming/SKILL.md)：參考先獨立發想再討論。Royce版讓作者決定停在發散或往下檢驗，不預設正式評分。
+- [Si、Yang與Hashimoto，ICLR 2025](https://proceedings.iclr.cc/paper_files/paper/2025/hash/ea94957d81b1c1caf87ef5319fa6b467-Abstract-Conference.html)：參考把創意與可行性分開判斷；本專案的合成題不是對該研究的重現。
+- [Google DeepMind／Co-Scientist](https://deepmind.google/blog/co-scientist-a-multi-agent-ai-partner-to-accelerate-research/)：借鏡提出候選後再用反方挑戰和重組。不引入賽制、外部服務或代理架構。

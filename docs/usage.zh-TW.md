@@ -118,6 +118,7 @@ Set-Location -LiteralPath $demo
 在新專案目錄開啟或重開客戶端。Claude Code用斜線；Codex用美元符號加同名指令。六個獨立入口互不依賴。
 
 - `/paper-ideas 只讀 inventory.md，不查既有題目。給我三個不同的研究問題、各自最小可行比較，以及什麼結果會讓你改選。` 可以在沒有下游結果時使用。
+- `/paper-ideas 用 inventory.md 裡的資料、舊模型和失敗結果自由發想。先想我沒想過的問題，保留一個大膽但未必可行的方向，先不定題。` 想進一步收斂時，再請它挑一個現有材料就能驗的問題。
 - `/paper-grill 讀 draft.pdf，當核醫審查人，用英文一次問一題。` 回答後等下一題，說 `debrief` 結束並取得講評。預設不改檔或存逐字稿。
 - `/camera-ready-check 查 draft.tex、draft.pdf 和 figs/。目標為 Annals of Nuclear Medicine，原著初投稿，只出檢查報告。` 若是接受後校樣，改提供已接受版本、校樣及編輯指示。缺編譯器或規範時相應項目會列未驗，不會代投稿。
 
