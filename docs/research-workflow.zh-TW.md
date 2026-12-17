@@ -24,9 +24,9 @@
 
 ## 4. 兩個取自小論文改稿的公開短例
 
-**投影與原空間。** 改前：同一段把圖形上的分離直接寫成更強的診斷分離。改後：*At epoch 500, the clipped Z-score projection had a higher silhouette than the perfusion SPECT projection, while the original-space silhouettes were close.* 保留能量到的指標，不把投影延伸成分類表現。
+**投影與原空間。** 改前：*At epoch 500, clipped Z-score showed stronger diagnostic separation in a two-dimensional visualization, but not in the original 512-dimensional space.*改後：*At epoch 500, the clipped Z-score projection had a higher silhouette than the perfusion SPECT projection, while the original-space silhouettes were close.* 保留能量到的指標，不把投影延伸成分類表現。
 
-**可重現的範圍。** 改前：籠統說彙總檔可驗證結果。改後：*The aggregate files allow readers to regenerate supported tables and figures without retraining or rerunning t-SNE.* 可重建彙總圖表與重新評估模型要分開。
+**可重現的範圍。** 改前：*These aggregates support verification of the reported summaries and regeneration of the corresponding figures.*改後：*The aggregate files allow readers to regenerate supported tables and figures without retraining or rerunning t-SNE.* 可重建彙總圖表與重新評估模型要分開。
 
 [公開的實驗彙總](https://github.com/trueroyce/ecd-spect-zscore-supcon)供核對數字。GitHub範例只保留已公開課題與短段落；整份草稿、病人資料、逐筆預測、未公開工作紀錄不跟著放上repo。
 
