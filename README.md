@@ -10,6 +10,8 @@
 
 **第一次用？看[繁體中文使用教學](docs/usage.zh-TW.md)**：從安裝、功能指令到跑完第一份檢查點。
 
+想先試發想與改稿？看[研究應用短手冊](docs/research-workflow.zh-TW.md)，內含兩份小論文測例與前後對照。
+
 **用Codex或ChatGPT？看[跨平台安裝與用法](docs/portability.zh-TW.md)**，包含Codex指令和ChatGPT的功能限制。
 
 ## 安裝到Claude Code專案
